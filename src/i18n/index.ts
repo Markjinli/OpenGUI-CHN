@@ -5,17 +5,19 @@ import { onSettingsChange, storageGet } from "@/lib/safe-storage";
 import de from "./locales/de.json";
 import en from "./locales/en.json";
 import es from "./locales/es.json";
+import zh from "./locales/zh.json";
 
 const resources = {
   de: { translation: de },
   en: { translation: en },
   es: { translation: es },
+  zh: { translation: zh },
 } as const;
 
 export type SupportedLanguage = keyof typeof resources;
 
-const FALLBACK_LANGUAGE: SupportedLanguage = "en";
-const SUPPORTED_LANGUAGES = new Set<SupportedLanguage>(["de", "en", "es"]);
+const FALLBACK_LANGUAGE: SupportedLanguage = "zh";
+const SUPPORTED_LANGUAGES = new Set<SupportedLanguage>(["de", "en", "es", "zh"]);
 
 function normalizeLanguage(input: string | null | undefined): SupportedLanguage | null {
   if (!input) return null;

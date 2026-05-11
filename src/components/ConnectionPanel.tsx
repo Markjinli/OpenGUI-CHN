@@ -275,9 +275,9 @@ function StorageInputSetting({
 
 function LanguageSetting() {
   const { t, i18n } = useTranslation();
-  const [language, setLanguage] = useState<"auto" | "de" | "en" | "es">(() => {
+  const [language, setLanguage] = useState<"auto" | "de" | "en" | "es" | "zh">(() => {
     const storedLanguage = storageGet(STORAGE_KEYS.LANGUAGE);
-    if (storedLanguage === "de" || storedLanguage === "en" || storedLanguage === "es") {
+    if (storedLanguage === "de" || storedLanguage === "en" || storedLanguage === "es" || storedLanguage === "zh") {
       return storedLanguage;
     }
     return "auto";
@@ -285,7 +285,7 @@ function LanguageSetting() {
 
   useEffect(() => {
     const storedLanguage = storageGet(STORAGE_KEYS.LANGUAGE);
-    if (storedLanguage === "de" || storedLanguage === "en" || storedLanguage === "es") {
+    if (storedLanguage === "de" || storedLanguage === "en" || storedLanguage === "es" || storedLanguage === "zh") {
       setLanguage(storedLanguage);
       return;
     }
@@ -299,7 +299,7 @@ function LanguageSetting() {
       void detectSystemLanguage().then((detected) => i18n.changeLanguage(detected));
       return;
     }
-    if (value !== "de" && value !== "en" && value !== "es") return;
+    if (value !== "de" && value !== "en" && value !== "es" && value !== "zh") return;
     setLanguage(value);
     storageSet(STORAGE_KEYS.LANGUAGE, value);
     void i18n.changeLanguage(value);
@@ -320,6 +320,7 @@ function LanguageSetting() {
           <SelectItem value="de">{t("languages.de")}</SelectItem>
           <SelectItem value="en">{t("languages.en")}</SelectItem>
           <SelectItem value="es">{t("languages.es")}</SelectItem>
+          <SelectItem value="zh">{t("languages.zh")}</SelectItem>
         </SelectContent>
       </Select>
     </div>
